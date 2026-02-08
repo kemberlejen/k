@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Suyaan</title>
+     </head>
+     <style>
+         * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+         body {
+            font-family: 'Arial', sans-serif;
+            background: #ffc0d3;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        /* Decorative sparkles */
+        body::before,
+        body::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            background: 
+                linear-gradient(0deg, transparent 40%, rgba(0,0,0,0.1) 40%, rgba(0,0,0,0.1) 60%, transparent 60%),
+                linear-gradient(90deg, transparent 40%, rgba(0,0,0,0.1) 40%, rgba(0,0,0,0.1) 60%, transparent 60%);
+        }
+        
+        body::before {
+            top: 15%;
+            left: 15%;
+            transform: rotate(0deg);
+        }
+        
+        body::after {
+            bottom: 15%;
+            right: 15%;
+            transform: rotate(0deg);
+        }
+        
+        .sparkle {
+            position: absolute;
+            width: 2px;
+            height: 30px;
+            background: rgba(0,0,0,0.15);
+        }
+        
+        .sparkle:nth-child(1) { top: 20%; left: 18%; transform: rotate(45deg); }
+        .sparkle:nth-child(2) { top: 20%; left: 18%; transform: rotate(-45deg); }
+        .sparkle:nth-child(3) { top: 22%; left: 16%; transform: rotate(0deg); }
+        .sparkle:nth-child(4) { top: 18%; left: 16%; transform: rotate(90deg); }
+        
+        .sparkle:nth-child(5) { bottom: 20%; right: 18%; transform: rotate(45deg); }
+        .sparkle:nth-child(6) { bottom: 20%; right: 18%; transform: rotate(-45deg); }
+        .sparkle:nth-child(7) { bottom: 22%; right: 16%; transform: rotate(0deg); }
+        .sparkle:nth-child(8) { bottom: 18%; right: 16%; transform: rotate(90deg); }
+        
+        .container {
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .main-card {
+            padding: 60px;
+        }
+        
+        h1 {
+            font-size: 120px;
+            font-weight: 900;
+            letter-spacing: 10px;
+            color: white;
+            text-transform: uppercase;
+            text-shadow: 
+                3px 3px 0 rgba(0,0,0,0.1),
+                -1px -1px 0 rgba(0,0,0,0.05);
+            margin-bottom: 0;
+            line-height: 1;
+        }
+        
+        .subtitle {
+            font-size: 100px;
+            font-weight: 900;
+            letter-spacing: 8px;
+            color: white;
+            text-transform: uppercase;
+            text-shadow: 
+                3px 3px 0 rgba(0,0,0,0.1),
+                -1px -1px 0 rgba(0,0,0,0.05);
+            margin-bottom: 40px;
+            line-height: 1;
+        }
+        
+        .question {
+            font-size: 28px;
+            color: #333;
+            margin: 40px 0 30px 0;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        
+        .btn {
+            background: #000;
+            color: white;
+            border: none;
+            padding: 18px 80px;
+            font-size: 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 20px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        
+        .btn:hover {
+            transform: scale(1.05);
+            background: #333;
+        }
+        
+        .button-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        
+        #dikoBtn {
+            position: relative;
+            transition: all 0.1s;
+        }
+        
+        .warning-text {
+            color: #d63031;
+            font-size: 22px;
+            font-weight: 700;
+            margin-top: 30px;
+            display: none;
+            animation: shake 0.5s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+        
+        .page {
+            display: none;
+        }
+        
+        .page.active {
+            display: block;
+        }
+     </style>
+     <body>
+        <div class="sparkle"></div>
+        <div class="sparkle"></div>
+        <div class="sparkle"></div>
+        <div class="sparkle"></div>
+        <div class="sparkle"></div>
+        <div class="sparkle"></div>
+        <div class="sparkle"></div>
+        <div class="sparkle"></div>
+        
+        <div class="container">
+            <!-- First Page -->
+            <div id="page1" class="page active">
+                <div class="main-card">
+                    <h1>HELLO</h1>
+                    <div class="subtitle">SUYAAN</div>
+                    <p class="question">wala kay ka date?</p>
+                    <button class="btn" onclick="goToPage2()">WA :(</button>
+                </div>
+            </div>
+            
+            <!-- Second Page -->
+            <div id="page2" class="page">
+                <div class="main-card">
+                    <p class="question" style="font-size: 32px;">edi tig sana all lang sa ka</p>
+                    
+                    <div class="button-container">
+                        <button class="btn" onclick="goToPage3()">GESI</button>
+                        <button class="btn" id="dikoBtn" onmouseover="runAway()" onclick="showWarning()">DI KO</button>
+                    </div>
+                    
+                    <p class="warning-text" id="warningText">pislita nalang gd nang gesi !!!</p>
+                </div>
+            </div>
+            
+            <!-- Third Page -->
+            <div id="page3" class="page">
+                <div class="main-card">
+                    <h1>SALAMAT SA TANAN</h1>
+                </div>
+            </div>
+        </div>
+        
+        <script>
+            let runAwayCount = 0;
+            
+            function goToPage2() {
+                document.getElementById('page1').classList.remove('active');
+                document.getElementById('page2').classList.add('active');
+            }
+            
+            function goToPage3() {
+                document.getElementById('page2').classList.remove('active');
+                document.getElementById('page3').classList.add('active');
+            }
+            
+            function runAway() {
+                const btn = document.getElementById('dikoBtn');
+                const maxX = window.innerWidth - 200;
+                const maxY = window.innerHeight - 100;
+                
+                const randomX = Math.random() * maxX;
+                const randomY = Math.random() * maxY;
+                
+                btn.style.position = 'fixed';
+                btn.style.left = randomX + 'px';
+                btn.style.top = randomY + 'px';
+                
+                runAwayCount++;
+                
+                if (runAwayCount >= 3) {
+                    showWarning();
+                }
+            }
+            
+            function showWarning() {
+                document.getElementById('warningText').style.display = 'block';
+            }
+        </script>
+     </body>
+</html>
